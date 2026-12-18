@@ -5,7 +5,7 @@ $baseurl = 'https://api.openopus.org/composer/list/epoch/';
 $epochs = ['Medieval','Renaissance','Baroque','Classical','Early%20Romantic','Romantic','Late%20Romantic','20th%20Century','Post-War'];
 
 $fp = fopen("composersList.csv","w");
-$header = ["id","completename","name","epoch","birth","death","portrait"];
+$header = ["id","name","completename","epoch","birth","death","portrait"];
 fputcsv($fp,$header,',','"','\\');
 fclose($fp);
 

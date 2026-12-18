@@ -12,7 +12,7 @@ if ($header === false) {
     throw new RuntimeException('ヘッダー行がありません。');
 }
 fwrite($out,"BEGIN;\n\n");
-fwrite($out,"INSERT INTO composers (id,name,completename,epoch,birth,death,portrait) VALUES\n");
+fwrite($out,"INSERT INTO composers (id,name,complete_name,birth,death,portrait) VALUES\n");
 
 //id列以外にシングルクォーテーションをつける必要がある。
 //データ行を1行ずつ読み込み、ヘッダーと紐づけて連想配列にする
@@ -26,7 +26,6 @@ for ($row = null; ($row = fgetcsv($in, 0, ',', '"', '\\')) !== false;) {
         "id" => "$array[id]",
         "name" => ""."$array[name]"."'",
         "completename" => ""."$array[completename]"."'",
-        "epoch" => ""."$array[epoch]"."'",
         "birth" => ""."$array[birth]"."'",
         "death" => ""."$array[death]"."'",
         "portrait" => ""."$array[portrait]"."'"
